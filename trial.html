@@ -240,12 +240,14 @@
         white-space: nowrap;
       }
       .content { padding: 0 43px 20px 54px; }
-      .phone-row { height: 80px; grid-template-columns: 76px 30px 60px 1fr; }
-      .phone-prefix { font-size: 34px; }
-      .phone-input { font-size: 34px; }
+      .phone-row { height: 80px; grid-template-columns: 68px 26px 56px 1fr; }
+      .phone-prefix { font-size: 30px; }
+      .phone-input { font-size: clamp(24px, 6vw, 29px); }
       .continue-button { height: 78px; margin-top: 58px; font-size: 31px; }
-      .bottom-actions { gap: 23px; padding: 0 31px 32px 30px; }
-      .bottom-button { height: 62px; font-size: 26px; }
+      .bottom-actions { gap: clamp(10px, 3vw, 16px); padding: 0 20px 24px; }
+      .bottom-button { height: 56px; border-width: 1.5px; font-size: clamp(16px, 4.2vw, 20px); }
+      .chat-icon { width: 32px; height: 20px; margin-right: 6px; border-width: 2px; }
+      .chat-icon::after { left: 9px; bottom: -7px; border-bottom-width: 2px; }
     }
     @media (max-width: 420px) {
       .page { grid-template-rows: 168px 1fr auto; }
