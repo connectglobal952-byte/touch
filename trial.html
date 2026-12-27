@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Enter mobile number</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: #fff;
+      color: #1d1d1f;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body { min-height: 100svh; }
+    .page {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 250px 1fr auto;
+    }
+    .top { min-width: 0; padding: 49px 36px 0; }
+    .back-button {
+      width: 48px;
+      height: 48px;
+      margin: 0 0 25px -8px;
+      border: 0;
+      background: transparent;
+      color: #171719;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .back-button svg {
+      width: 39px;
+      height: 39px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3.2;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+    h1 {
+      margin: 0;
+      font-size: 52px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -2.5px;
+    }
+    .content {
+      width: 100%;
+      max-width: 768px;
+      justify-self: center;
+      padding: 11px 30px 20px;
+    }
+    .phone-row {
+      height: 86px;
+      display: grid;
+      grid-template-columns: 82px 28px 66px 1fr;
+      align-items: center;
+      border-bottom: 1.5px solid #8d8d8d;
+    }
+    .country-picker {
+      width: 82px;
+      height: 68px;
+      border: 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .flag {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: repeating-linear-gradient(to bottom, #cf2027 0 4.45px, #fff 4.45px 8.9px);
+      box-shadow: 0 0 0 1px rgba(0,0,0,.06);
+      position: relative;
+    }
+    .flag::before {
+      content: "";
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+      background: #173f86;
+    }
+    .flag::after {
+      content: "☾";
+      position: absolute;
+      top: 3px;
+      left: 7px;
+      z-index: 1;
+      color: #ffd447;
+      font-size: 19px;
+      line-height: 1;
+    }
+    .flag-star {
+      position: absolute;
+      z-index: 2;
+      top: 9px;
+      left: 17px;
+      color: #ffd447;
+      font-size: 8px;
+      line-height: 1;
+    }
+    .chevron {
+      width: 14px;
+      height: 14px;
+      position: relative;
+    }
+    .chevron::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 5px;
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 8px solid #85878a;
+    }
+    .phone-prefix {
+      color: #1d1d1f;
+      font-size: 39px;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+    .phone-input {
+      width: 100%;
+      height: 68px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #1d1d1f;
+      font-size: 39px;
+      line-height: 68px;
+      letter-spacing: -1px;
+      padding: 0 8px 0 4px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .phone-input::placeholder {
+      color: #a6a6a6;
+      opacity: 1;
+    }
+    .continue-button {
+      width: 100%;
+      height: 78px;
+      margin-top: 58px;
+      border: 0;
+      border-radius: 39px;
+      background: linear-gradient(180deg, #2473d9, #1559c8);
+      color: #fff;
+      font-size: 31px;
+      cursor: pointer;
+    }
+    .bottom-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 0 30px 32px;
+    }
+    .bottom-button {
+      height: 62px;
+      border: 2px solid #4e78c9;
+      border-radius: 31px;
+      background: #fff;
+      color: #3d77d7;
+      font-size: 27px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ask-button {
+      border: 2px solid transparent;
+      color: #7a68e8;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(90deg, #6e77df, #f39aaf) border-box;
+    }
+    .chat-icon {
+      position: relative;
+      display: inline-block;
+      width: 43px;
+      height: 24px;
+      margin-right: 10px;
+      vertical-align: -5px;
+      border: 3px solid #5b74d9;
+      border-radius: 12px;
+    }
+    .chat-icon::after {
+      content: "";
+      position: absolute;
+      left: 13px;
+      bottom: -8px;
+      width: 10px;
+      height: 7px;
+      border-bottom: 3px solid #5b74d9;
+      border-radius: 0 0 8px 8px;
+    }
+    .waiting-modal {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20,20,20,.38);
+      padding: 20px;
+    }
+    .waiting-modal.visible { display: flex; }
+    .waiting-card {
+      width: min(520px, 100%);
+      border-radius: 18px;
+      background: #fff;
+      padding: 34px 24px;
+      text-align: center;
+    }
+    .spinner {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 18px;
+      border: 4px solid #eee;
+      border-top-color: #1f63d9;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 600px) {
+      .page { grid-template-rows: 180px 1fr auto; }
+      .top { padding: 31px 28px 0 36px; }
+      .back-button { margin: 0 0 8px -12px; }
+      h1 {
+        font-size: clamp(24px, 7.5vw, 51px);
+        letter-spacing: -1.8px;
+        white-space: nowrap;
+      }
+      .content { padding: 0 43px 20px 54px; }
+      .phone-row { height: 80px; grid-template-columns: 76px 30px 60px 1fr; }
+      .phone-prefix { font-size: 34px; }
+      .phone-input { font-size: 34px; }
+      .continue-button { height: 78px; margin-top: 58px; font-size: 31px; }
+      .bottom-actions { gap: 23px; padding: 0 31px 32px 30px; }
+      .bottom-button { height: 62px; font-size: 26px; }
+    }
+    @media (max-width: 420px) {
+      .page { grid-template-rows: 168px 1fr auto; }
+      .top { padding: 24px 20px 0 28px; }
+      h1 {
+        font-size: clamp(24px, 7.5vw, 32px);
+        letter-spacing: -1.8px;
+        white-space: nowrap;
+      }
+      .content { padding: 0 20px 18px 28px; }
+      .phone-row { grid-template-columns: 68px 26px 52px 1fr; }
+      .flag { width: 50px; height: 50px; }
+      .phone-prefix { font-size: 28px; }
+      .phone-input { font-size: 28px; }
+      .continue-button { height: 64px; margin-top: 42px; border-radius: 32px; font-size: 26px; }
+      .bottom-actions { gap: 10px; padding: 0 20px 22px; }
+      .bottom-button { height: 54px; font-size: 20px; }
+    }
+    @media (max-width: 360px) {
+      .bottom-actions { gap: 8px; padding-right: 16px; padding-left: 16px; }
+      .bottom-button { font-size: 16px; }
+      .chat-icon { width: 28px; height: 21px; margin-right: 3px; }
+      .chat-icon::after { left: 8px; }
+      .phone-prefix { font-size: 23px; }
+      .phone-input { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <button class="back-button" id="backButton" type="button" aria-label="Back">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M24 8 12 20l12 12M13 20h20"/>
+        </svg>
+      </button>
+      <h1>Enter mobile number</h1>
+    </header>
+    <main class="content">
+      <div class="phone-row">
+        <button class="country-picker" type="button" aria-label="Choose country">
+          <span class="flag" aria-hidden="true"><span class="flag-star">★</span></span>
+        </button>
+        <span class="chevron"></span>
+        <span class="phone-prefix" aria-hidden="true">+60</span>
+        <input class="phone-input" id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="12 345 6789" aria-label="Mobile number">
+      </div>
+      <button class="continue-button" id="continueButton" type="button">Continue</button>
+    </main>
+    <footer class="bottom-actions">
+      <button class="bottom-button" type="button">Read FAQs</button>
+      <button class="bottom-button ask-button" type="button"><span class="chat-icon"></span>Ask questions</button>
+    </footer>
+  </div>
+  <div class="waiting-modal" id="waitingModal">
+    <div class="waiting-card">
+      <div class="spinner"></div>
+      <h2>Please wait...</h2>
+      <p>Your mobile number is being verified.</p>
+    </div>
+  </div>
+  <script>
+    const phoneInput = document.getElementById('phoneInput');
+    const continueButton = document.getElementById('continueButton');
+    const waitingModal = document.getElementById('waitingModal');
+    document.getElementById('backButton').addEventListener('click', () => {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = 'index.html';
+    });
+    phoneInput.addEventListener('input', () => {
+      const digits = phoneInput.value.replace(/\D/g, '').slice(0, 9);
+      if (!digits) { phoneInput.value = ''; return; }
+      let formatted = digits.slice(0, 2);
+      if (digits.length > 2) formatted += ' ' + digits.slice(2, 5);
+      if (digits.length > 5) formatted += ' ' + digits.slice(5, 9);
+      phoneInput.value = formatted;
+    });
+    continueButton.addEventListener('click', () => {
+      const digits = phoneInput.value.replace(/\D/g, '');
+      if (digits.length < 8) { phoneInput.focus(); phoneInput.select(); return; }
+      const normalized = digits.slice(-8);
+      const params = new URLSearchParams(window.location.search);
+      params.set('phone', normalized);
+      sessionStorage.setItem('cellmoniPhone', normalized);
+      waitingModal.classList.add('visible');
+      setTimeout(() => {
+        window.location.href = 'pin.html?' + params.toString();
+      }, 650);
+    });
+  </script>
+</body>
+</html>
